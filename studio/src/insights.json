@@ -1,0 +1,133 @@
+{
+  "_about": "The studio's Insights page (studio/insights.html) and its article pages (studio/insight-<slug>.html), built by tools/build-studio.mjs through tools/build-studio-insights.mjs. Articles: every fact about a service comes from studio/src/services (the Teardown: five working days, R6,500 excl. VAT, the four deliverables, the fee credited within 60 days); every project named is a case in studio/src/cases.json. No statistic, client or quotation is invented. Ads: the films in studio/assets/ads/, built from tools/films/ad-*.htm.",
+  "articles": [
+    {
+      "slug": "what-a-product-teardown-finds",
+      "tag": "Teardown",
+      "title": "What a five-day product teardown actually finds",
+      "standfirst": "Most teams already know their product has problems. What they do not have is the list in order — which problem costs the most, and what to fix first.",
+      "date": "2026-12-07",
+      "read": "5 min read",
+      "image": "assets/cases/wastemart/details.jpg",
+      "imageAlt": "Four close-ups of the WasteMart driver app's screens",
+      "description": "What a five-day product teardown covers, what you get at the end, and why a ranked issue list beats a list of opinions.",
+      "sections": [
+        { "h": "A list of opinions is not a diagnosis", "paras": [
+          "Ask five people what is wrong with a piece of software and you will get five answers, each one true for the person who gave it. The sales lead wants fewer clicks. The developer wants fewer special cases. The owner wants it to look like it cost what it cost.",
+          "None of that tells you where to start. A teardown exists to turn that pile of opinions into one ordered list: what is wrong, how badly, and what it is costing the people who use the product every day."
+        ] },
+        { "h": "What happens in the five days", "paras": [
+          "A Product Teardown at GEMIS Studio runs for five working days and starts with a 45-minute discovery session. That session is where we learn what the product is for, who uses it, and which tasks matter most — because a problem on a screen nobody opens is not the same as a problem on the screen the whole team lives in.",
+          "Then a senior designer sits with the product itself. Not a slide about it: the real screens, used the way your people use them, task by task. Every place the product makes a task slower, less clear or easier to get wrong is written down and given a severity."
+        ] },
+        { "h": "What you get at the end", "paras": [ "Four things, each one usable on its own:" ],
+          "list": [
+            "A 45-minute discovery session, so the review is aimed at the tasks that matter.",
+            "A ranked issue list with severity — the problems in the order they should be fixed.",
+            "Five screens redesigned, so the fix is shown rather than described.",
+            "A 12-month product roadmap that puts the rest in sequence."
+          ] },
+        { "h": "Why the ranking is the point", "paras": [
+          "Almost every product has more problems than budget. The value of a teardown is not that it finds problems — your team could list twenty before lunch — but that it ranks them by impact, so the first money you spend goes where it changes the most.",
+          "It also fixes scope and price in writing before any design or build begins. You know what the next step is and what it will cost before you commit to it."
+        ] },
+        { "h": "What it costs", "paras": [
+          "The Teardown has one published price: R6,500 excluding VAT, for five working days. If you book any further engagement within 60 days, that fee is credited in full against it.",
+          "If you decide the list is all you needed, it is yours: hand it to your own developers and build from it."
+        ] }
+      ],
+      "related": { "label": "See the Teardown at work: the WasteMart driver app", "href": "work-wastemart.html" }
+    },
+    {
+      "slug": "signs-your-interface-is-costing-you",
+      "tag": "Product",
+      "title": "Six signs your software’s interface is costing you",
+      "standfirst": "Software rarely fails loudly. It fails quietly, in workarounds, in training time and in a team that would rather use a spreadsheet.",
+      "date": "2026-12-07",
+      "read": "4 min read",
+      "image": "assets/cases/managem/details.jpg",
+      "imageAlt": "Four close-ups of the redesigned ManaGEM interface",
+      "description": "Six signs that a working system has an interface problem: workarounds, training time, re-keying, hidden status, avoidance and support questions.",
+      "sections": [
+        { "h": "It works. That is not the same as being used.", "paras": [
+          "A system can pass every test and still cost a business time every day. The cost does not show up as an error. It shows up as people working around the thing that was built to help them.",
+          "These are the signs we look for first. You do not need a designer to spot them — only to be honest about how the system is used on an ordinary Tuesday."
+        ] },
+        { "h": "The six signs", "paras": [],
+          "list": [
+            "There is a spreadsheet next to the system. If people export, copy out or keep a parallel sheet, the system is not showing them what they need in the form they need it.",
+            "New staff need a person, not a screen, to learn it. When the only way to learn a task is to sit beside someone who knows it, the interface is not explaining itself.",
+            "The same information is typed twice. Re-keying between screens — or between systems — is where time goes and where mistakes start.",
+            "Nobody can see where a job stands without asking. If status lives in someone’s head or inbox, the system is recording work, not showing it.",
+            "People avoid one screen. Every product has one: the form everyone leaves until Friday. That screen is usually where the biggest fix is.",
+            "Support answers the same question every week. A question asked repeatedly is a design problem with a help-desk cost."
+          ] },
+        { "h": "What these have in common", "paras": [
+          "None of them is a bug. A developer cannot fix them from a ticket, because nothing is broken. They are design problems: the system does the right thing, but the people using it cannot see it, find it or trust it quickly enough.",
+          "That is also why they are cheaper to fix than most teams expect. The data and the logic are already there. What changes is the order of things on the screen, what is shown first, and how many steps a common task takes."
+        ] },
+        { "h": "What to do if you recognise three or more", "paras": [
+          "Start by writing down the tasks your team does most often and timing one of them, honestly, from start to finish. That number is your baseline.",
+          "Then get the problems ranked. That is what our Product Teardown is for: five working days, a ranked issue list with severity, five screens redesigned and a 12-month roadmap, for R6,500 excluding VAT."
+        ] }
+      ],
+      "related": { "label": "See an interface refresh: the ManaGEM redesign", "href": "work-managem.html" }
+    },
+    {
+      "slug": "design-developers-can-build",
+      "tag": "Handoff",
+      "title": "Designed to be built: what a developer handoff should contain",
+      "standfirst": "A design is only finished when a developer can build it without guessing. Most of what goes wrong between the design file and the live product goes wrong in the handoff.",
+      "date": "2026-12-07",
+      "read": "5 min read",
+      "image": "assets/cases/gemis-website/details.jpg",
+      "imageAlt": "Four close-ups of the GEMIS website's components",
+      "description": "What a developer handoff should contain — component spec, tokens, states, accessibility and a handoff session — and how to tell if yours is complete.",
+      "sections": [
+        { "h": "The gap between the file and the product", "paras": [
+          "A design file shows what a screen should look like at one size, with ideal content, on a good day. A developer has to build what happens on every other day: the long name, the empty list, the slow connection, the error.",
+          "When the design does not answer those questions, the developer answers them — quickly, alone, and differently each time. That is how a product ends up looking almost like its design."
+        ] },
+        { "h": "What a handoff should contain", "paras": [ "At a minimum, a developer should receive:" ],
+          "list": [
+            "A component spec: every reusable piece — buttons, fields, cards, tables — drawn once, named, with its measurements.",
+            "Tokens: the colours, type sizes and spacing as named values, so they are set in one place in the code and not retyped on every screen.",
+            "Every state, not just the happy one: empty, loading, error, disabled, and what a long value does to the layout.",
+            "Behaviour at different widths: what stacks, what hides and what stays on a phone.",
+            "An accessibility pass: contrast checked against WCAG 2.2 AA, and a sensible order for keyboard and screen-reader users.",
+            "A handoff session: an hour with the developers, screen by screen, before anyone writes code."
+          ] },
+        { "h": "Why the session matters as much as the file", "paras": [
+          "Documents answer the questions the designer thought of. The session finds the ones they did not. A developer who has asked “what happens when this list has two hundred rows?” before building does not have to rebuild it after.",
+          "It is also where a design gets cheaper. Developers know which parts of a layout are a day’s work and which are a week’s, and a small change to the design can often remove the week."
+        ] },
+        { "h": "How we do it", "paras": [
+          "GEMIS Studio sits inside a systems company, so what we design has to survive engineering. Developer handoff is in the price of every engagement: either our own developers build it, or we hand your developers something they can build.",
+          "Our Interface Refresh Sprint, for example, delivers up to twelve screens with a component spec and tokens, a WCAG 2.2 AA contrast pass and a developer handoff session. Every engagement also includes thirty days of aftercare, for the questions that only come up once building has started."
+        ] },
+        { "h": "A quick test for your own handoff", "paras": [
+          "Pick one screen and ask the developer who built it three questions: what does it look like empty, what does it look like when it fails, and where did those answers come from? If the answer to the third is “I decided”, the handoff was not finished."
+        ] }
+      ],
+      "related": { "label": "See a site built from one set of components: the GEMIS website", "href": "work-gemis-website.html" }
+    }
+  ],
+  "ads": [
+    {
+      "stem": "teardown-five-days",
+      "title": "Five days to the truth",
+      "line": "Your software works. So why does your team avoid it?",
+      "length": "0:30",
+      "format": "Vertical 9:16 · 1080 × 1920",
+      "transcript": "Your software works. So why does your team avoid it? In five days, a senior designer sits with your product, and comes back with what is actually wrong, ranked by impact. You get a discovery session, a ranked issue list, five screens redesigned, and a twelve-month roadmap. Six thousand five hundred rand, credited in full if you go further within sixty days. Book a teardown, with GEMIS Studio."
+    },
+    {
+      "stem": "teardown-evidence",
+      "title": "Opinions or evidence",
+      "line": "Everyone has an opinion about your product. A teardown gives you evidence.",
+      "length": "0:25",
+      "format": "Vertical 9:16 · 1080 × 1920",
+      "transcript": "Everyone has an opinion about your product. A teardown gives you evidence. Five working days. One senior designer. Every issue ranked by severity, and five screens redesigned to show the fix. One published price: six thousand five hundred rand, excluding VAT. Ready to find out what’s wrong? Book a teardown, with GEMIS Studio."
+    }
+  ]
+}
