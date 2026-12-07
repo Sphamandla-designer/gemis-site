@@ -551,6 +551,22 @@ card on the story and ManaGEM pages, and their homepage slide shows the italic
 title · Philippine Francke, Managing Director, HashTopic). Never use the word
 "testimonial" in visible copy or in class names.
 
+**The five signed letters** (the owner's PDFs at the repository root,
+`Testimonial 1–5 … .pdf`, 2026-12-05) are a second source for quotations
+(2026-12-07): `endorsements.md` now also holds one excerpt each, copied
+exactly, from Ryan Smith's letter about the SBS system (`ryan-smith-letter`,
+found by its own heading), Jacob Segale (Sonke) and Nolitha January (Tore's);
+only the `>` lines of a block are the quotation. The home and Case Studies
+stage shows five people (`ENDORSEMENT_ORDER`); every case study with a
+quotation carries it with its outcomes (`out__words`), and SBS carries both of
+Ryan Smith's. Trans Hex and WasteMart have none. The Studio shows the same
+words from the `quote` fields in `studio/src/cases.json`: on each case page,
+and as the **In their words** band (`quotesBand()` in `build-studio-case.mjs`)
+on the studio home and work page. Tore's letter still has an unfilled
+"[duration of project]" in its first paragraph: never quote from that
+paragraph. The PDFs themselves are public on Pages and carry the signatories'
+phone numbers and email addresses — the owner's decision to keep or move.
+
 ## Site map (navigation)
 
 **Solutions** (`docs/SOLUTIONS-REPORT.md`): the directory is a nine-into-one hero

@@ -54,6 +54,32 @@ const film = (c) => !c.video ? '' : section('film', 'The film', true,
       <source src="../assets/video/case-studies/${esc(c.video.stem)}_web.mp4" type="video/mp4">
     </video>`).replace('<section ', '<section class="sc-dark" ');
 
+/** "In their words": every approved client quotation in cases.json, for the studio
+    home and the work page (2026-12-07). The same records feed each case page's own
+    quote, so the three cannot drift. Never the word "testimonial" in copy. */
+export const quotesBand = (cases) => {
+  const q = cases.filter((c) => c.quote);
+  if (!q.length) return '';
+  return `<section id="words" data-screen-label="In their words" style="position:relative;overflow:hidden;background:#f5f6f8;color:#16161a;padding:120px 32px">
+  <div data-m="head" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end">
+    <div>
+      <div style="${KICKER_L}">In their words</div>
+      <h2 data-reveal="1" style="margin:20px 0 0;font-size:clamp(40px,4vw,72px);line-height:1;letter-spacing:-0.045em;font-weight:600;color:#16161a">What clients say,<br><span style="color:#ff1f7a">word for word</span></h2>
+    </div>
+    <p data-reveal="2" style="margin:0;font-size:clamp(17px,1.3vw,21px);line-height:1.3;letter-spacing:-0.015em;font-weight:500;max-width:420px;color:#16161a;justify-self:end;border-left:1px solid #dcdee3;padding-left:32px">Quoted exactly from each client’s own letter or published words, about systems GEMIS designed and built.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:64px">
+${q.map((c, i) => `    <figure style="margin:0;background:#fff;border-top:4px solid ${i % 2 ? '#ff7a12' : '#ff1f7a'};padding:32px 30px 28px;display:flex;flex-direction:column;gap:24px">
+      <blockquote style="margin:0"><p style="margin:0;font-size:clamp(19px,1.5vw,23px);line-height:1.35;letter-spacing:-0.02em;font-weight:500">“${esc(c.quote.text)}”</p></blockquote>
+      <figcaption style="margin-top:auto;display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:#5a5b63;line-height:1.5"><b style="color:#16161a;font-weight:500">${esc(c.quote.person)}</b>${c.quote.role ? '<br>' + esc(c.quote.role) : ''}</span>
+        <a href="work-${c.slug}.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;border-bottom:2px solid #ff7a12;padding-bottom:6px;white-space:nowrap;color:#16161a">Read the case study →</a>
+      </figcaption>
+    </figure>`).join('\n')}
+  </div>
+</section>`;
+};
+
 /** The <title>: short enough not to be cut off in search results (under ~60 characters). */
 export function caseTitle(c) {
   if (c.seo && c.seo.title) return c.seo.title;

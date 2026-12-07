@@ -34,17 +34,30 @@ ENDORSERS = {
         name='Keshan Patel', title='CEO', company='HomeAssist (Pty) Ltd', slug='homeassist',
         since='Client since 2014', initials='KP', line_tbc='endorsement-keshan-line'),
     'ryan-smith': dict(
-        name='Ryan Smith', title=None, company='SBS Waterproofing', slug='sbs-waterproofing',
+        name='Ryan Smith', title='Director', company='SBS Waterproofing', slug='sbs-waterproofing',
         since='Client since 2014', initials='RS', line_tbc='endorsement-ryan-line'),
     'philippine-francke': dict(
         name='Philippine Francke', title='Managing Director', company='HashTopic', slug=None,
         since=None, initials='PF', line_tbc='endorsement-philippine-line'),
+    # a second quotation from the same person: his signed letter about the system
+    # itself (heading= names its own block in endorsements.md)
+    'ryan-smith-letter': dict(
+        name='Ryan Smith', title='Director', company='SBS Waterproofing', slug='sbs-waterproofing',
+        heading='Ryan Smith — letter of 15 January 2023',
+        since='Client since 2014', initials='RS', line_tbc='endorsement-ryan-letter-line'),
+    'jacob-segale': dict(
+        name='Jacob Segale', title='Research Monitoring Evaluation and Learning Unit Manager',
+        company='Sonke Gender Justice', slug='sonke',
+        since=None, initials='JS', line_tbc='endorsement-jacob-line'),
+    'nolitha-january': dict(
+        name='Nolitha January', title='Operations Manager', company='Tore’s Foundation', slug='tores-foundation',
+        since=None, initials='NJ', line_tbc='endorsement-nolitha-line'),
     'nazier-mathinus': dict(
         name='Nazier Mathinus', title=None, company='WasteMart', slug='wastemart',
         since=None, initials='NM', line_tbc='endorsement-nazier-line'),
 }
 # the homepage order
-ENDORSEMENT_ORDER = ['keshan-patel', 'ryan-smith', 'philippine-francke']
+ENDORSEMENT_ORDER = ['keshan-patel', 'ryan-smith', 'jacob-segale', 'nolitha-january', 'philippine-francke']
 
 ENDORSEMENTS_FILE = None
 for _cand in ('_project/assets-incoming/content/endorsements.md', 'scripts/endorsements.md'):
@@ -67,12 +80,18 @@ def load_endorsements():
     text = open(ENDORSEMENTS_FILE, encoding='utf-8').read()
     found = {}
     for key, e in ENDORSERS.items():
-        m = re.search(r'(?:^#{1,4}\s*|^\*\*)' + re.escape(e['name']) + r'\b[^\n]*\n(.*?)(?=^#{1,4}\s|^\*\*|\Z)', text, flags=re.S | re.M)
+        # a block is found by the person's name, or by its exact heading when one
+        # person has two (the name alone finds the first block, the heading its own)
+        head = re.escape(e['heading']) + r'[ \t]*\n' if e.get('heading') else re.escape(e['name']) + r'\b[^\n]*\n'
+        m = re.search(r'(?:^#{1,4}\s*|^\*\*)' + head + r'(.*?)(?=^#{1,4}\s|^\*\*|\Z)', text, flags=re.S | re.M)
         if not m:
             continue
         body = m.group(1)
         lines = []
         for ln in body.splitlines():
+            # only the blockquote is the quotation; any note above it is about its source
+            if not re.match(r'^\s*>', ln):
+                continue
             ln = re.sub(r'^\s*>\s?', '', ln.rstrip())
             if ln.strip():
                 lines.append(ln.strip())
@@ -185,7 +204,7 @@ STORIES = [
         challenge='Offline mobile capture, approval workflow, programme targets and donor '
                   'reporting, for work in 40 countries',
         outcome='Donor reports build from data that has already been checked',
-        endorser=None,
+        endorser='jacob-segale',
         capabilities=['Facilitators capture each session on a mobile app that works offline and syncs when there is signal',
                       'M&amp;E officers check and approve what comes in, so every number traces to a real activity',
                       'Programme managers see progress against targets by country and programme',
@@ -207,7 +226,7 @@ STORIES = [
         challenge='Built for the University of Stellenbosch Business School: competitions, '
                   'live standings, mobile expense and stipend claims for 430+ learners',
         outcome='More time for debate, less time on admin',
-        endorser=None,
+        endorser='nolitha-january',
         capabilities=['Competitions set up in minutes: schools, rounds, motions and judges',
                       'Results captured as each debate ends, with standings updating straight away',
                       'Coaches claim expenses and stipends in the same web app — pick the session, snap the receipt, submit',

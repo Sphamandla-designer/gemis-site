@@ -30,7 +30,7 @@ import { existsSync, createReadStream, statSync } from 'node:fs';
 import { extname, join, resolve, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderInsights, renderArticle, insightsMeta, articleMeta, articleFile } from './build-studio-insights.mjs';
-import { renderCase, caseTitle, caseShareTitle, caseDescription, cardResult, caseWords } from './build-studio-case.mjs';
+import { renderCase, caseTitle, caseShareTitle, caseDescription, cardResult, caseWords, quotesBand } from './build-studio-case.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SRC = join(ROOT, 'studio/src/index.html');
@@ -201,7 +201,11 @@ const splitEvidence = (desc) => {
 };
 
 const main = async () => {
-  const src = await readFile(SRC, 'utf8');
+  // "In their words" on the homepage is written from cases.json before the
+  // template is lifted, so the home, the work page and the case pages share one record
+  const QUOTE_CASES = JSON.parse(await readFile(CASES_SRC, 'utf8')).cases;
+  const src = (await readFile(SRC, 'utf8')).replace('<!--#words-->', quotesBand(QUOTE_CASES));
+  if (src.includes('<!--#words-->')) throw new Error('the homepage lost its <!--#words--> slot');
   const { before, template, after } = sliceTemplate(src);
   const helmet = sliceHelmet(template);
 
@@ -379,7 +383,7 @@ const main = async () => {
   const cards = '  <div data-m="cards" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:72px 0 0">\n'
     + projects.map(workCard).join('\n') + '\n  </div>';
 
-  const work = siblingPage('work.html', workSrc, { cards });
+  const work = siblingPage('work.html', workSrc, { cards, words: quotesBand(CASES) });
 
   // ── studio/work-<slug>.html — one page per case study ─────────────────
   const caseSrc = await readFile(CASE_SRC, 'utf8');

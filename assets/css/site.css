@@ -6892,3 +6892,10 @@ main > :is(.band-wash, .band-tint, .band-ink, .sq) .cscard .cscard__go:not(#_):n
 .post.post--img:not(#_):not(#_) .post__t { order: 1; }
 .post.post--img:not(#_):not(#_) .post__x { order: 2; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .post.post--img:not(#_):not(#_) .post__media--img img { transition: none; } .post.post--img:not(#_):not(#_):hover .post__media--img img { transform: none; } }
+
+/* ═══ QUOTE CARDS: THE NAME SHOWS (2026-12-07) ═══════════════════════════════
+   A client's words sit in a white stepped card on a navy tile. The navy-tile
+   rule turned the card's byline white too — a name nobody could read. Inside
+   the white card everything is navy. */
+main > :is(.band-wash, .band-tint, .band-ink, .sq, .built):not(#_):not(#_):not(#_) .endo :is(.endo__by, .endo__name, .endo__title, .endo__co, .endo__since, .endo__label, .endo__line, .endo__line p) { color: var(--svn); }
+main > :is(.band-wash, .band-tint, .band-ink, .sq, .built):not(#_):not(#_):not(#_) .endo .endo__portrait { color: var(--svn); border-color: var(--svn); }
