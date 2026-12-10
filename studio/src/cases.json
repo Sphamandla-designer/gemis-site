@@ -349,7 +349,7 @@
         "Management decisions made on profit per job rather than on turnover alone"
       ],
       "resultsNotRecorded": "No figure is published for this project: formal usability testing or user-acceptance records are not in the repository, so none are claimed.",
-      "quote": { "text": "By launching an online advertising campaign, we effectively doubled our turnover within 1 year. Since GEMIS created our new website, we're barely able to keep up with all the enquiries.", "person": "Ryan Smith", "role": "SBS Waterproofing" },
+      "quote": { "text": "By launching an online advertising campaign, we effectively doubled our turnover within 1 year. Since GEMIS created our new website, we're barely able to keep up with all the enquiries.", "person": "Ryan Smith", "role": "Director, SBS Waterproofing" },
       "quoteTbc": null,
       "cta": { "label": "Evidences the Web Experience. Start with a teardown", "href": "contact.html#web" },
       "tbc": [
@@ -534,8 +534,8 @@
         "Programme decisions made on current progress against targets"
       ],
       "resultsNotRecorded": "Whether the system remains in use, usage figures, usability testing and user-acceptance records are not in the repository, so none are claimed.",
-      "quote": null,
-      "quoteTbc": "No client quotation is approved for publication.",
+      "quote": {"text": "The system they developed has streamlined our data management processes, improved efficiency, and enhanced our overall organizational effectiveness. Not only did GemIS deliver a high-quality solution within the specified timelines, but they also provided ongoing support and assistance to ensure a seamless transition and optimal functionality of the system.", "person": "Jacob Segale", "role": "Research Monitoring Evaluation and Learning Unit Manager, Sonke Gender Justice"},
+      "quoteTbc": null,
       "cta": { "label": "Not sure where to start? Book a teardown", "href": "contact.html#teardown" },
       "tbc": [
         "The service this project evidences has not been named.",
@@ -593,8 +593,8 @@
         "Coaches paid faster, against sessions that verifiably ran"
       ],
       "resultsNotRecorded": "Whether the platform remains in use, participation changes, payment-time improvements and testing records are not in the repository, so none are claimed.",
-      "quote": null,
-      "quoteTbc": "No client quotation is approved for publication.",
+      "quote": {"text": "I highly recommend Gemis to any organization. Their technical skills, combined with their understanding of client needs and excellent communication, make them a valuable asset to any project.", "person": "Nolitha January", "role": "Operations Manager, Tore’s Foundation"},
+      "quoteTbc": null,
       "cta": { "label": "Not sure where to start? Book a teardown", "href": "contact.html#teardown" },
       "tbc": [
         "The service this project evidences has not been named.",

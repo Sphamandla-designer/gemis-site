@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- GEMIS Studio advert 1 — "Five days to the truth" (vertical 540×960 @2 = 1080×1920, 30 fps).
+     SIZE=540x960@2 node render.mjs ad-five-days.htm frames. Every claim is the Teardown's
+     published offer (studio/src/services); the screens are the WasteMart driver-app
+     prototype, the project that evidences the Teardown, with neutral sample data. -->
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url(a/manrope.woff2)}
+@font-face{font-family:JBM;font-weight:500;src:url(a/jetbrains-mono-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#16161a;--paper:#f5f6f8;--pink:#ff1f7a;--orange:#ff7a12}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);font-family:Manrope,sans-serif;color:var(--paper)}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.scene{position:absolute;inset:0;display:none}.abs{position:absolute}
+.glow{position:absolute;border-radius:50%;filter:blur(60px)}
+#g1{left:-160px;top:-120px;width:460px;height:460px;background:radial-gradient(circle,rgba(255,31,122,.5),transparent 65%)}
+#g2{right:-200px;bottom:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,122,18,.42),transparent 65%)}
+#brand{position:absolute;left:36px;top:40px;display:flex;align-items:center;gap:10px;z-index:60;font-weight:800;font-size:17px;letter-spacing:-.01em}
+#brand img{width:30px;height:30px}#brand small{font:500 10px JBM,monospace;letter-spacing:.2em;display:block;color:#c9cad1}
+h1{font-weight:700;font-size:62px;line-height:.98;letter-spacing:-.045em}
+h2{font-weight:700;font-size:44px;line-height:1.02;letter-spacing:-.04em}
+.pk{color:var(--pink)}.or{color:var(--orange)}
+.kick{font:500 12px JBM,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+#cap{position:absolute;left:36px;right:36px;top:742px;text-align:center;z-index:90;display:none}
+#cap span{display:inline-block;font-weight:600;font-size:20px;line-height:1.25;padding:8px 14px 9px;border-radius:8px;background:rgba(245,246,248,.96);color:var(--ink)}
+.day{position:absolute;top:0;width:84px;height:118px;border-radius:14px;background:#26262d;display:flex;flex-direction:column;justify-content:space-between;padding:12px;font:500 12px JBM,monospace;letter-spacing:.1em;color:#9a9ca6;overflow:hidden}
+.day b{font:800 40px Manrope;color:var(--paper);letter-spacing:-.04em}
+.day i{position:absolute;inset:0;background:linear-gradient(135deg,var(--pink),var(--orange));opacity:0}
+.day span,.day b{position:relative;z-index:1}
+.phone{position:absolute;padding:7px;border-radius:30px;background:#0b0b0e;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #34343b}.phone img{display:block;width:100%;border-radius:24px}
+.item{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:18px 0;border-top:1px solid rgba(245,246,248,.2);font-weight:700;font-size:27px;letter-spacing:-.03em;line-height:1.08}
+.item span{font:500 13px JBM,monospace;color:var(--orange)}
+.price{font-weight:800;font-size:112px;line-height:.9;letter-spacing:-.06em}
+.pill{display:inline-block;padding:16px 26px;border-radius:99px;background:var(--pink);color:var(--ink);font-weight:800;font-size:24px;letter-spacing:-.01em}
+</style></head><body><div id="stage">
+<div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+<div id="brand"><img src="a/studio-mark.svg"><div>GEMIS<small>STUDIO</small></div></div>
+
+<div class="scene" id="A"><div class="abs" style="left:36px;right:36px;top:250px"><h1 id="a1">Your software <span class="or">works.</span></h1><h1 id="a2" style="margin-top:26px">So why does your team <span class="pk">avoid it?</span></h1></div></div>
+
+<div class="scene" id="B">
+  <div class="abs" style="left:36px;right:36px;top:150px"><div class="kick">The Product Teardown</div><h2 id="b1">In <span class="pk">five days,</span></h2><h2 id="b2" style="font-size:34px;margin-top:12px;font-weight:600">a senior designer sits with your product.</h2></div>
+  <div class="abs" id="days" style="left:36px;top:360px;width:468px;height:118px"></div>
+  <div class="abs" style="left:36px;right:36px;top:520px"><h2 id="b3" style="font-size:36px">What is <span class="or">actually wrong,</span></h2><h2 id="b4" style="font-size:36px">ranked by impact.</h2></div>
+</div>
+
+<div class="scene" id="C">
+  <div class="abs" style="left:36px;right:36px;top:120px"><div class="kick">You get</div>
+    <div class="item" id="c1"><span>01</span>A 45-minute discovery session</div><div class="item" id="c2"><span>02</span>A ranked issue list, with severity</div>
+    <div class="item" id="c3"><span>03</span>Five screens redesigned</div><div class="item" id="c4" style="border-bottom:1px solid rgba(245,246,248,.2)"><span>04</span>A 12-month product roadmap</div></div>
+  <div class="phone" id="p1" style="left:52px;top:432px;width:124px"><img src="shots/wastemart/route.png"></div>
+  <div class="phone" id="p2" style="left:208px;top:412px;width:124px"><img src="shots/wastemart/job.png"></div>
+  <div class="phone" id="p3" style="left:364px;top:432px;width:124px"><img src="shots/wastemart/manifest.png"></div>
+</div>
+
+<div class="scene" id="D"><div class="abs" style="left:36px;right:36px;top:230px"><div class="kick">One published price</div><div class="price" id="d1">R6,500</div><div id="d2" style="margin-top:10px;font:500 14px JBM,monospace;letter-spacing:.14em;color:#c9cad1">EXCL. VAT · FIVE WORKING DAYS</div>
+  <h2 id="d3" style="margin-top:44px;font-size:36px">Credited <span class="or">in full</span> if you go further within 60 days.</h2></div></div>
+
+<div class="scene" id="E"><div class="abs" style="left:36px;right:36px;top:260px"><img id="e0" src="a/studio-mark.svg" style="width:92px;height:92px"><h1 id="e1" style="margin-top:28px">Find out <span class="pk">what’s wrong.</span></h1><div id="e2" style="margin-top:40px"><span class="pill">Book a teardown →</span></div><div id="e3" style="margin-top:26px;font:500 14px JBM,monospace;letter-spacing:.12em;color:#c9cad1">GEMIS STUDIO · INFO@GEMIS.CO.ZA</div></div></div>
+<div id="cap"><span></span></div></div>
+<script src="engine.js"></script>
+<script>
+const O = .4, T = (x) => x + O; window.DURATION = 29.6;
+const txt = (s, t0, d = .45) => { tw(s, 0, .01, { o: [0, 0] }); tw(s, t0, d, { o: [0, 1], y: [28, 0] }); };
+tw('#g1', 0, 30, { x: [0, 120], y: [0, 200] }, 'lin'); tw('#g2', 0, 30, { x: [0, -140], y: [0, -220] }, 'lin');
+hook((t) => { document.getElementById('brand').style.opacity = t > T(24.0) ? 0 : 1; });
+
+scene('A', 0, T(4.15), .3); txt('#a1', .1); txt('#a2', T(1.8));
+scene('B', T(4.15), T(11.8), .3); txt('#b1', T(4.3)); txt('#b2', T(5.4)); txt('#b3', T(7.7)); txt('#b4', T(10.1));
+{ let h = ''; ['MON', 'TUE', 'WED', 'THU', 'FRI'].forEach((d, i) => { h += `<div class="day" id="dy${i}" style="left:${i * 96}px"><i id="df${i}"></i><span>${d}</span><b>${i + 1}</b></div>`; }); document.getElementById('days').innerHTML = h;
+  for (let i = 0; i < 5; i++) { tw('#dy' + i, 0, .01, { o: [0, 0] }); tw('#dy' + i, T(4.5) + i * .12, .4, { o: [0, 1], y: [40, 0] }, 'back'); tw('#df' + i, T(5.6) + i * .42, .35, { o: [0, 1] }); } }
+scene('C', T(11.8), T(18.68), .3);
+[['#c1', 12.0], ['#c2', 13.5], ['#c3', 15.2], ['#c4', 16.8]].forEach(([s, t0]) => { tw(s, 0, .01, { o: [0, 0] }); tw(s, T(t0), .4, { o: [0, 1], x: [-60, 0] }); });
+[['#p1', -7], ['#p2', 0], ['#p3', 7]].forEach(([s, r], i) => { tw(s, 0, .01, { o: [0, 0] }); tw(s, T(15.2) + i * .15, .6, { o: [0, 1], y: [200, 0], r: [r * 2, r] }, 'back'); });
+scene('D', T(18.68), T(24.1), .3); tw('#d1', 0, .01, { o: [0, 0] }); tw('#d1', T(18.7), .5, { o: [0, 1], s: [.7, 1] }, 'back'); document.getElementById('d1').style.transformOrigin = '0 50%'; txt('#d2', T(19.4)); txt('#d3', T(20.6));
+scene('E', T(24.1), 29.6, .3); tw('#e0', T(24.1), .6, { s: [.2, 1], r: [-40, 0], o: [0, 1] }, 'back'); txt('#e1', T(24.2)); txt('#e2', T(25.1)); txt('#e3', T(25.8)); tw('#e2', T(26.6), 2.4, { s: [1, 1.06] }, 'inout');
+
+[[0, 1.7, 'Your software works.'], [1.8, 4.0, 'So why does your team avoid it?'], [4.3, 7.6, 'In five days, a senior designer sits with your product,'], [7.65, 11.8, 'and comes back with what is actually wrong, ranked by impact.'],
+ [11.85, 15.1, 'You get a discovery session, a ranked issue list,'], [15.15, 18.65, 'five screens redesigned, and a twelve-month roadmap.'], [18.7, 20.6, 'Six thousand five hundred rand,'],
+ [20.62, 24.1, 'credited in full if you go further within sixty days.'], [24.15, 26.9, 'Book a teardown, with GEMIS Studio.']].forEach(([a, b, s]) => cap(T(a), T(b), s));
+</script></body></html>

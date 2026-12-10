@@ -62,3 +62,19 @@ fixed by re-voicing only the twelve sentences that say the name
 (`a/gemis-patch.mp3`) and splicing each into its slot (`splice.py`, tempo-fitted,
 level-matched; the untouched takes belong in `orig-vo/`). The committed
 `a/*-vo.mp3` are the spliced voiceovers. Any new narration: write Jemmis.
+
+## The Teardown adverts (2026-12-07)
+
+`ad-five-days.htm` (0:30) and `ad-evidence.htm` (0:25): vertical, for social, in the
+studio's own colours. Rendered at 1080×1920 into `studio/assets/ads/`:
+
+```sh
+SIZE=540x960@2 node render.mjs ad-five-days.htm frames-a1
+python3 music.py ad-five-days 29.6 a1-music.wav && ./mix.sh a/ad-five-days-vo.mp3 a1-music.wav 400 29.6 a1-audio.wav
+ffmpeg -framerate 30 -i frames-a1/f%05d.jpg -i a1-audio.wav -c:v libx264 -preset slow -crf 23 \
+  -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k -shortest ../../studio/assets/ads/teardown-five-days.mp4
+```
+
+Every claim is the Teardown's published offer (five working days, R6,500 excl. VAT,
+the four deliverables, the fee credited within 60 days). The phones are the WasteMart
+driver-app captures in `shots/`.

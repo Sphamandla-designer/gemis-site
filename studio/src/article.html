@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="https://sphamandla-designer.github.io/gemis-site/studio/__FILE__">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GEMIS® Studio">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:image" content="https://sphamandla-designer.github.io/gemis-site/studio/assets/og-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="GEMIS Studio — Designed to be built. Product and experience design by the studio that can also build it.">
+<meta property="og:url" content="https://sphamandla-designer.github.io/gemis-site/studio/__FILE__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="https://sphamandla-designer.github.io/gemis-site/studio/assets/og-studio.jpg">
+<meta name="twitter:image:alt" content="GEMIS Studio — Designed to be built. Product and experience design by the studio that can also build it.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script src="assets/consent.js" defer></script>
+<!--#studio-css-->
+<style>
+/* the Insights page and its articles (2026-12-07): their own grids, since the
+   homepage's data-m hooks carry rules these layouts must not inherit */
+.in-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:56px;border-bottom:1px solid #16161a}
+.in-tab{appearance:none;border:1px solid #16161a;border-bottom:0;background:transparent;color:#16161a;font:600 15px/1 Manrope,system-ui,sans-serif;letter-spacing:-.01em;padding:16px 22px;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:4px 4px 0 0}
+.in-tab span{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#6a6b73}
+.in-tab[aria-selected="true"]{background:#16161a;color:#f5f6f8}.in-tab[aria-selected="true"] span{color:#c9cad1}
+.in-tab:focus-visible{outline:3px solid #d70057;outline-offset:2px}
+.in-panel{padding-top:48px}.in-panel[hidden]{display:none}
+.in-panel>h2{margin:0 0 28px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#b34e00}
+.js .in-panel>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.in-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.in-card{display:flex;flex-direction:column;gap:16px;color:#16161a}
+.in-card .img{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#dcdee3}
+.in-card .img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.in-card:hover .img img{transform:scale(1.04)}
+.in-meta{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#5a5b63}
+.in-card h3{margin:0;font-size:clamp(22px,1.9vw,28px);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.in-card p{margin:0;font-size:16px;line-height:1.45;color:#3a3b41}
+.in-go{margin-top:auto;font:500 13px 'JetBrains Mono',monospace;text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:2px solid #ff7a12;padding-bottom:10px}
+.in-ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+.in-ad{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.in-ad video{display:block;width:100%;aspect-ratio:9/16;background:#16161a;border-radius:10px}
+.in-ad h3{margin:10px 0 0;font-size:clamp(24px,2vw,32px);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.in-ad p{margin:14px 0 0;font-size:16px;line-height:1.45;color:#3a3b41}
+.in-ad details{margin-top:18px;font-size:15px;line-height:1.5;color:#3a3b41}.in-ad summary{cursor:pointer;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:#16161a}
+.in-ad .in-go{margin-top:22px;max-width:240px}
+.art{max-width:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:start}
+.art-body h2{margin:44px 0 14px;font-size:clamp(24px,2.1vw,32px);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.art-body h2:first-child{margin-top:0}
+.art-body p{margin:0 0 16px;font-size:18px;line-height:1.6;color:#2b2c31;max-width:64ch}
+.art-body ul{margin:8px 0 20px;padding:0;list-style:none;display:grid;gap:12px;max-width:64ch}
+.art-body li{display:flex;gap:14px;align-items:baseline;font-size:18px;line-height:1.5;color:#2b2c31}
+.art-body li::before{content:'+';font-family:'JetBrains Mono',monospace;color:#b34e00;flex:none}
+.art-side{position:sticky;top:120px}
+@media (max-width:1000px){.in-grid{grid-template-columns:1fr 1fr}.in-ads{grid-template-columns:1fr}.art{grid-template-columns:1fr}.art-side{position:static}}
+@media (max-width:640px){.in-grid{grid-template-columns:1fr}.in-ad{grid-template-columns:1fr}.in-ad video{max-width:300px}.in-tab{padding:14px 16px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.in-card .img img{transition:none}.in-card:hover .img img{transform:none}}
+</style>
+</head>
+<body>
+
+<a class="dc-skip" href="#article">Skip to content</a>
+
+<!--#header-->
+<!--#drawer-->
+
+<main id="main" data-motion="running">
+<!--#body-->
+<!--#contact-->
+</main>
+
+<!--#sibling-js-->
+
+</body></html>

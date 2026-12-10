@@ -28,7 +28,7 @@ a PR, and re-run the checks on the rebased base — not just before the rebase.
 
 | Generated | Source | Rebuild with |
 |---|---|---|
-| `studio/index.html`, `studio/work.html`, `studio/about.html`, `studio/services.html`, `studio/contact.html`, `studio/privacy.html`, `studio/terms.html`, `studio/404.html`, `studio/work-<slug>.html` ×8, `studio/assets/dc-template.js` | the same names in `studio/src/`, and `studio/src/case.html` + `studio/src/cases.json` (rendered by `tools/build-studio-case.mjs`) | `node tools/build-studio.mjs` |
+| `studio/index.html`, `studio/work.html`, `studio/about.html`, `studio/services.html`, `studio/contact.html`, `studio/privacy.html`, `studio/terms.html`, `studio/404.html`, `studio/insights.html`, `studio/insight-<slug>.html` ×3, `studio/work-<slug>.html` ×8, `studio/assets/dc-template.js` | the same names in `studio/src/` (`insights.json` + `article.html` for the articles), and `studio/src/case.html` + `studio/src/cases.json` (rendered by `tools/build-studio-case.mjs`) | `node tools/build-studio.mjs` |
 | the whole `<main>` of `index.html` (between the `<!--#home:start-->` / `<!--#home:end-->` sentinels) | `scripts/build-home.py` (the nine sections of the owner's reference design, see **The home page**) from `stories.py`, `cases.py`, `services.py` | `python3 scripts/build-home.py` |
 | `solutions/`, `solutions/<service>/` ×9 | `scripts/solutions.py` (all page copy, evidence, FAQs, section order; every claim sourced in `docs/SOLUTIONS-EVIDENCE.md`) rendered by `scripts/build-solutions.py` | `python3 scripts/build-services.py` (calls it) |
 | `products/`, `insights/`, `insights/<article>/` ×3 | `scripts/services.py` | `python3 scripts/build-services.py` |
@@ -38,7 +38,7 @@ a PR, and re-run the checks on the rebased base — not just before the rebase.
 | every corporate page's `<!--#seo:head-->` block (title, description, robots, canonical, Open Graph, Twitter/X), its **H1 text**, its `<!--#seo:ld-->` JSON-LD graph, and `sitemap.xml` | `scripts/seo.py` — the one place a title, description, keyword, H1, share image or breadcrumb is set | `python3 scripts/apply-seo.py` (`--check` verifies) |
 | `assets/img/og/gemis-share.jpg`, `assets/img/apple-touch-icon.png`, `assets/img/favicon-32.png` | `tools/og-card.html` (the share card) and `assets/img/favicon.svg` | `node tools/render-og.mjs` |
 | `gemis-site-standalone.html` | every chrome page at any depth, `site.css`, the scripts, the font, images (the walkthrough stills included) and the MP4 videos | `python3 tools/build-site-standalone.py` — one 34 MB file; pages run in frames, videos reach them as blob URLs |
-| `gemis-studio-standalone.html` | the studio pages (the seven plus one per case study, found by name), their runtime (`react.js`, `react-dom.js`, `dc-runtime.js`, `dc-template.js`, `dc-boot.js`), the twelve font files, every image and the mark | `python3 tools/build-studio-standalone.py` — one 33 MB file that needs no network (it carries the five case-study films as MP4, 2026-11-27); pages run in frames, fonts as data URIs, **images as blob URLs** (the Design Canvas runtime splits inline style strings on `;`, so a `data:` image URI in a hero layer would be cut at `data:image/jpeg`); links to the corporate site open the live addresses |
+| `gemis-studio-standalone.html` | the studio pages (the seven plus one per case study, found by name), their runtime (`react.js`, `react-dom.js`, `dc-runtime.js`, `dc-template.js`, `dc-boot.js`), the twelve font files, every image and the mark | `python3 tools/build-studio-standalone.py` — one 39 MB file that needs no network (it carries the five case-study films and the two adverts as MP4); pages run in frames, fonts as data URIs, **images as blob URLs** (the Design Canvas runtime splits inline style strings on `;`, so a `data:` image URI in a hero layer would be cut at `data:image/jpeg`); links to the corporate site open the live addresses |
 | `studio/assets/cases/<slug>.jpg` ×5 | `studio/src/thumbs.html` (the `assets/img/ui/` cuts in a laptop and a phone) | `node tools/studio-thumbs.mjs` |
 | `studio/assets/cases/managem.jpg`, `wastemart.jpg`, `gemis-website.jpg` and every image in `studio/assets/cases/managem/` (13), `wastemart/` (12) and `gemis-website/` (13) | the two clickable prototypes at the root — `ManaGem.html` (the 2026 ManaGEM redesign) and `wastemart-driver.html` (the driver app) — and the corporate site itself, captured by `tools/studio-case-shots.mjs` (which first makes the prototypes' sample data neutral: real retailers, a real person and a phone number in the demo records become generic; the corporate pages are captured as published), then mounted in device mockups by `tools/studio-case-mocks.mjs` | `node tools/studio-case-shots.mjs <dir> [slug …] && node tools/studio-case-mocks.mjs <dir> [slug …]` — name the slugs to re-render only those; recapture `gemis-website` after a visible change to the corporate site |
 | `assets/img/cases/<slug>/*.jpg` (37 stills) | frames of the case study videos, picked by scene | the ffmpeg commands in `docs/REDESIGN-REPORT.md` |
@@ -165,6 +165,20 @@ Two traps in these builds:
   studies play the same films (`"video"` in `studio/src/cases.json`, the
   `film()` section in `build-studio-case.mjs`); the studio bundle carries them
   as MP4 blobs, so both single-file copies open on any device with no network.
+- **The Studio's Insights page** (the owner's request, 2026-12-07):
+  `studio/insights.html` with two tabs, **Articles** and **Ad videos**
+  (`#ads` opens the second; without JavaScript both panels show), and one page
+  per article, `studio/insight-<slug>.html`. All of it comes from
+  `studio/src/insights.json`, rendered by `tools/build-studio-insights.mjs`
+  into the shells `studio/src/insights.html` and `article.html`; "Insights" is
+  in the studio menu. The three articles state only what the services page
+  publishes about the Teardown and the other steps, and name only projects in
+  `cases.json`: no statistic or client is invented. The two adverts for the
+  Teardown are vertical 1080×1920 films in `studio/assets/ads/`
+  (`tools/films/ad-five-days.htm`, `ad-evidence.htm`; render with
+  `SIZE=540x960@2`), ZanB voice, captions burned in; the ranked list in the
+  second shows the deliverable's format, not a client's findings. Article and
+  advert CTAs go to `contact.html#teardown`, never the homepage enquiry form.
 - **New studio pages** go in `sitemap.xml` (unless `noindex`) and in
   `PAGES` in `tools/build-studio-standalone.py`. New corporate pages go in
   `sitemap.xml`; the chrome walk finds them by itself.
@@ -536,6 +550,22 @@ card on the story and ManaGEM pages, and their homepage slide shows the italic
 (Keshan Patel, CEO, HomeAssist (Pty) Ltd · Ryan Smith, SBS Waterproofing, no
 title · Philippine Francke, Managing Director, HashTopic). Never use the word
 "testimonial" in visible copy or in class names.
+
+**The five signed letters** (the owner's PDFs at the repository root,
+`Testimonial 1–5 … .pdf`, 2026-12-05) are a second source for quotations
+(2026-12-07): `endorsements.md` now also holds one excerpt each, copied
+exactly, from Ryan Smith's letter about the SBS system (`ryan-smith-letter`,
+found by its own heading), Jacob Segale (Sonke) and Nolitha January (Tore's);
+only the `>` lines of a block are the quotation. The home and Case Studies
+stage shows five people (`ENDORSEMENT_ORDER`); every case study with a
+quotation carries it with its outcomes (`out__words`), and SBS carries both of
+Ryan Smith's. Trans Hex and WasteMart have none. The Studio shows the same
+words from the `quote` fields in `studio/src/cases.json`: on each case page,
+and as the **In their words** band (`quotesBand()` in `build-studio-case.mjs`)
+on the studio home and work page. Tore's letter still has an unfilled
+"[duration of project]" in its first paragraph: never quote from that
+paragraph. The PDFs themselves are public on Pages and carry the signatories'
+phone numbers and email addresses — the owner's decision to keep or move.
 
 ## Site map (navigation)
 

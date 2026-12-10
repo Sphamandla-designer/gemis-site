@@ -184,12 +184,15 @@ def story_page(s):
     ov = '\n'.join(f'''          <div class="ov__item" data-reveal style="--d:{i * 50}ms"><dt>{esc(k)}</dt><dd>{esc(val)}</dd></div>''' for i, (k, val) in enumerate(overview))
 
     endo = ''
-    if founding and s['endorser'] and s['slug'] != 'sbs-waterproofing':
-        # the HomeAssist words sit with the outcomes; a person with no line in
-        # endorsements.md has no card live
+    # each client's own words sit with the outcomes of its case study; a person
+    # with no line in endorsements.md has no card live. SBS has two: the 2014
+    # website line stays with that part of the story (below), and the letter
+    # about the system itself sits here.
+    endo_key = 'ryan-smith-letter' if s['slug'] == 'sbs-waterproofing' else s['endorser']
+    if endo_key:
         endo = f'''
         <div class="out__words">
-          {B.endorsement_html(s['endorser'], base, story_link=False)}
+          {B.endorsement_html(endo_key, base, story_link=False)}
         </div>'''
     challenge_words = ''
     if s['slug'] == 'sbs-waterproofing':

@@ -22,8 +22,10 @@ in the repository, so it is recorded here and `scripts/stories.py` applies it.
 
 - Nazier Mathinus, company: WasteMart (no endorsement yet)
 - Keshan Patel, CEO, company: HomeAssist (Pty) Ltd
-- Ryan Smith (no title), company: SBS Waterproofing
+- Ryan Smith, Director (as he signs his letter of 15 January 2023), company: SBS Waterproofing
 - Philippine Francke, Managing Director, company: HashTopic
+- Jacob Segale, Research Monitoring Evaluation and Learning Unit Manager, company: Sonke Gender Justice (his signed letter, supplied 2026-12-05)
+- Nolitha January, Operations Manager, company: Tore's Foundation (her signed letter, supplied 2026-12-05)
 
 The quotations themselves are in `scripts/endorsements.md` (direct quotes from gemis.co.za, supplied by the owner on 2026-10-22; direct quotes from
 gemis.co.za, copied exactly); the build reads them from

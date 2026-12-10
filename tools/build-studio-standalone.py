@@ -22,12 +22,13 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ST = os.path.join(R, 'studio')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'gemis-studio-standalone.html')
 LIVE = 'https://sphamandla-designer.github.io/gemis-site/'
-PAGES = ['index.html', 'work.html', 'about.html', 'services.html', 'contact.html', 'privacy.html', 'terms.html']
+PAGES = ['index.html', 'work.html', 'about.html', 'services.html', 'insights.html', 'contact.html', 'privacy.html', 'terms.html']
+PAGES += sorted(f for f in os.listdir(ST) if re.fullmatch(r'insight-[a-z0-9-]+\.html', f))        # one page per article
 PAGES += sorted(f for f in os.listdir(ST) if re.fullmatch(r'work-[a-z0-9-]+\.html', f))   # one page per case study
 
 MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
         '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4'}
-ASSET = re.compile(r'\.\./assets/[A-Za-z0-9_./-]+?\.(?:jpg|jpeg|png|svg|webp|mp4)|assets/[A-Za-z0-9_./-]+?\.(?:jpg|jpeg|png|svg|webp|woff2|woff)')
+ASSET = re.compile(r'\.\./assets/[A-Za-z0-9_./-]+?\.(?:jpg|jpeg|png|svg|webp|mp4)|assets/[A-Za-z0-9_./-]+?\.(?:jpg|jpeg|png|svg|webp|woff2|woff|mp4)')
 
 A = {}
 
@@ -162,7 +163,7 @@ noscript a{{color:#fff}}
   function build(page) {{
     return pages[page]
       .replace(/@@(js:[a-z-]+\\.js)@@/g, function (m, k) {{ return assets[k] || ''; }})
-      .replace(/\\.\\.\\/assets\\/[A-Za-z0-9_.\\/-]+?\\.(?:jpg|jpeg|png|svg|webp|mp4)|assets\\/[A-Za-z0-9_.\\/-]+?\\.(?:jpg|jpeg|png|svg|webp)/g, function (m) {{ return blobUrl(m); }})
+      .replace(/\\.\\.\\/assets\\/[A-Za-z0-9_.\\/-]+?\\.(?:jpg|jpeg|png|svg|webp|mp4)|assets\\/[A-Za-z0-9_.\\/-]+?\\.(?:jpg|jpeg|png|svg|webp|mp4)/g, function (m) {{ return blobUrl(m); }})
       .replace(/assets\\/[A-Za-z0-9_.-]+?\\.(?:woff2|woff)/g, function (m) {{ return assets[m] || m; }});
   }}
   function frame(page) {{
