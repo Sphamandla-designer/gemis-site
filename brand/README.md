@@ -11,6 +11,7 @@ Everything here is generated. Edit the generator, not the output.
 | Meeting backgrounds (Zoom, Teams) | `meeting-backgrounds/GEMIS-Meeting-Background-Navy.jpg` (the team standard), `-Light.jpg`, and `meeting-backgrounds/people/<person>-{navy,light}.jpg` with the name and role | `node tools/make-brand-print.mjs` |
 | LinkedIn banner | `linkedin/GEMIS-LinkedIn-Banner.png` (1128×191), `@2x` (2256×382) | `node tools/make-brand-print.mjs` |
 | LinkedIn banner, GEMIS Studio | `linkedin/GEMIS-Studio-LinkedIn-Banner.png` (1128×191), `@2x` (2256×382) | `node tools/make-brand-print.mjs` |
+| Facebook page cover | `facebook/GEMIS-Facebook-Cover.png` (1702×630, 2×) and `GEMIS-Facebook-Cover-851x315.png` | `node tools/make-brand-print.mjs` |
 | LinkedIn banners, personal | `linkedin/people/<person>-navy.png` and `<person>-light.png` (1584×396, LinkedIn's profile cover size) | `node tools/make-brand-print.mjs` |
 | Business cards | `business-cards/<person>.pdf` (print), `<person>-front.png`, `-back.png`, `all.png` | `node tools/make-brand-print.mjs` |
 
@@ -77,6 +78,14 @@ label *UX/UI and product design for digital products that work.* in the deep ora
 *Designed to be built.* with *built.* in pink, the shards, outlined triangles and dot
 grid on the right, and the coloured stone. Upload the `@2x` file the same way as the
 GEMIS banner; the lower left stays quiet for the page logo.
+
+## Facebook page cover
+
+The slogan in the site hero's white stepped block on the midnight navy, with the logo and
+the site, centred inside the area a phone keeps (the central ~560 px of the 851 px
+canvas) and clear of the profile picture in the lower left. `docs/FACEBOOK-COVER.md` has
+the guidance and the sources. Upload the 2× file: on the Page, Edit cover photo, Upload
+photo; then check the Page on a phone.
 
 ## Personal LinkedIn banners
 

@@ -456,7 +456,9 @@ decision. The rules that must survive later work:
   page in the studio's language; 1584×396 profile covers per person, navy and light, to the researched
   rules in `docs/LINKEDIN-BANNERS.md`: one message, the person's `focus` from
   `staff.json`, never the name, title or email; everything that matters between
-  x 620 and 1270; their pictogram in the white block) and **business
+  x 620 and 1270; their pictogram in the white block), the **Facebook page cover**
+  (851×315 and 2×, the slogan in the hero's white stepped block inside the phone-safe
+  centre; `docs/FACEBOOK-COVER.md`) and **business
   cards** (90×50 mm + 3 mm bleed, print PDF per person), all by
   `node tools/make-brand-print.mjs`, which draws them from the site's art (the
   logo, the stone, the hatch, the dotted field, the streaks and `cluster()` from

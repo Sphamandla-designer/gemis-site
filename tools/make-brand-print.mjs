@@ -299,6 +299,33 @@ function studioNext() {
   </div>`;
 }
 
+// ---- the Facebook page cover (851×315 px, written at 1× and 2×) --------------------------
+// Facebook shows a Page cover about 820×312 on a desktop and 640×360 on a phone, which keeps
+// the full height and crops roughly the outer sixth off each side: the safe area is the
+// central ~560 px. The profile picture overlaps the lower left on a desktop. So the one
+// message, the slogan, sits in the site hero's white stepped block, centred inside the safe
+// area and clear of the lower left; the cluster, the streaks and the dotted field are the
+// edges a phone may lose. (docs/FACEBOOK-COVER.md has the sources.)
+function facebookCover() {
+  const d = defs({ hatch: 4, line: .7, dot: 7, dotR: .7 });
+  const block = 'M196 48H612V78H656V232H196Z';   // the white stepped block, notched top right
+  return `<div class="pg"><svg viewBox="0 0 851 315" xmlns="http://www.w3.org/2000/svg">${d.svg}
+    <rect width="851" height="315" fill="${NAVY}"/><rect width="851" height="315" fill="url(#${d.hatch})"/>
+    <rect x="0" y="0" width="190" height="315" fill="url(#${d.dots})" opacity=".45"/>
+    <g fill="none" stroke="url(#${d.streak})" stroke-width="1"><path d="M40 360L380 -30"/><path d="M110 370L450 -20" opacity=".5"/></g>
+    ${cluster(600, 70, 270, .9)}
+    <path d="${block}" fill="#fff"/>
+    <path d="M612 48V78H656" fill="none" stroke="#fff" stroke-opacity=".35"/>
+    ${logo(222, 70, 128, NAVY)}
+    <path d="M222 108H630" stroke="${LINE}"/>
+  </svg>
+  <p class="t lab" style="left:516px;top:83px;font-size:6.6px;letter-spacing:.2em;color:${MUTE}">Cape Town&nbsp;&nbsp;·&nbsp;&nbsp;Since 2014</p>
+  <p class="t" style="left:221px;top:120px;font-size:23px;line-height:1.22;font-weight:300;letter-spacing:.06em;text-transform:uppercase;color:${NAVY}">${CO.slogan[0]}<br><span style="color:#5a6078;font-weight:300">${CO.slogan[1]}</span></p>
+  <span style="position:absolute;left:222px;top:190px;width:24px;height:1.5px;background:${NAVY}"></span>
+  <p class="t lab" style="left:222px;top:202px;font-size:7.6px;letter-spacing:.18em;color:${NAVY};font-weight:600">${CO.web}</p>
+  </div>`;
+}
+
 // ---- personal LinkedIn banners (a profile cover is 1584×396 px) ---------------------------
 // Built to the published guidance for profile covers (docs/LINKEDIN-BANNERS.md):
 //  · one message, not a business card. LinkedIn prints the name and the headline under the
@@ -430,6 +457,9 @@ await shot(page(1128, 191, 'px', studioBanner()), out('linkedin', 'GEMIS-Studio-
 await shot(page(1128, 191, 'px', studioBanner()), out('linkedin', 'GEMIS-Studio-LinkedIn-Banner@2x.png'), 1128, 191, 2);
 // personal banners: exactly 1584×396, the size LinkedIn asks for on a profile
 for (const p of STAFF) for (const tone of ['navy', 'light']) await shot(page(1584, 396, 'px', personalBanner(p, tone)), out('linkedin', 'people', `${p.slug}-${tone}.png`), 1584, 396, 1);
+// the Facebook page cover: 851×315 and the same at 2× (1702×630) for sharp screens
+await shot(page(851, 315, 'px', facebookCover()), out('facebook', 'GEMIS-Facebook-Cover-851x315.png'), 851, 315, 1);
+await shot(page(851, 315, 'px', facebookCover()), out('facebook', 'GEMIS-Facebook-Cover.png'), 851, 315, 2);
 await shot(page(1128, 191, 'px', banner()), out('linkedin', 'GEMIS-LinkedIn-Banner.png'), 1128, 191, 1);
 await shot(page(1128, 191, 'px', banner()), out('linkedin', 'GEMIS-LinkedIn-Banner@2x.png'), 1128, 191, 2);
 
